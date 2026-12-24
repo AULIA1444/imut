@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px;background:#071426}
+  body{min-height:100vh;background:linear-gradient(180deg,#071426,#0a2a4a) fixed;color:#AAB8C8;font-family:Arial,sans-serif;line-height:1.7}
+  body::before,body::after{content:"";position:fixed;left:0;right:0;bottom:0;z-index:-1;background-repeat:repeat-x;background-size:1200px 100%}
+  body::before{height:45vh;animation:ombak 18s linear infinite;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath d='M0 100Q150 30 300 100T600 100T900 100T1200 100V300H0Z' fill='%23006b99' fill-opacity='.45'/%3E%3C/svg%3E")}
+  body::after{height:30vh;animation:ombak 11s linear infinite reverse;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath d='M0 100Q150 170 300 100T600 100T900 100T1200 100V300H0Z' fill='%2300e5ff' fill-opacity='.22'/%3E%3C/svg%3E")}
+  @keyframes ombak{from{background-position-x:0}to{background-position-x:1200px}}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{color:#fff;line-height:1.25;margin-bottom:10px}
+  .nav{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 6%;background:#0b1c33}
+  .logo b{background:#00E5FF;color:#071426;padding:8px 10px;border-radius:50%;margin-right:8px}
+  .menu{display:flex;gap:22px}
+  .burger{display:none;background:none;border:0;color:#00E5FF;font-size:1.6rem}
+  section{max-width:1000px;margin:auto;padding:70px 22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;align-items:center}
+  .label{color:#00E5FF;font-weight:bold}
+  h1{font-size:clamp(2.2rem,7vw,3.5rem)}
+  .btn{display:inline-block;margin:16px 8px 0 0;padding:11px 22px;border:2px solid #00E5FF;border-radius:30px;background:#00E5FF;color:#071426;font-weight:bold}
+  .btn.kosong{background:none;color:#00E5FF}
+  .card{background:#142B45;border-radius:18px;padding:22px;transition:.3s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 0 20px #00E5FF55}
+  .thumb{font-size:3.5rem;text-align:center;padding:28px;margin-bottom:14px;border-radius:12px;background:linear-gradient(135deg,#071426,#0e5a78)}
+  .bar{height:8px;background:#071426;border-radius:8px;margin-bottom:12px}
+  .bar i{display:block;height:100%;background:#00E5FF;border-radius:8px}
+  .wa{position:fixed;right:18px;bottom:18px;background:#00E5FF;color:#071426;padding:12px 18px;border-radius:30px;font-weight:bold}
+  footer{text-align:center;padding:30px 20px 90px}
+  @media(max-width:700px){
+    .burger{display:block}
+    .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:18px 6%;background:#0b1c33}
+    .menu.buka{display:flex}
+  }
+  @media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+
+  /* ===== TEMA SAMURAI ===== */
+  html{background:#120c0c}
+  body{background:linear-gradient(180deg,#120c0c,#3b1210 60%,#1a0d0c) fixed;color:#e3d5c3;font-family:Georgia,serif}
+  body::before{height:42vh;background-size:1200px 100%;animation:ombak 90s linear infinite;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath d='M0 220L180 90L320 190L520 40L720 200L900 110L1050 190L1200 220V300H0Z' fill='%23000' fill-opacity='.35'/%3E%3C/svg%3E")}
+  body::after{height:22vh;animation:ombak 40s linear infinite;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath d='M0 150Q200 60 400 150T800 150T1200 150V300H0Z' fill='%23000' fill-opacity='.6'/%3E%3C/svg%3E")}
+  .nav{background:#0d0808ee;border-bottom:2px solid #b3261e}
+  .logo b,.btn,.wa{background:#b3261e;color:#fff5e6;border-color:#b3261e;border-radius:4px}
+  .btn.kosong{background:none;color:#f0d9a8;border-color:#f0d9a8}
+  .btn:hover,.wa:hover{box-shadow:0 0 22px #e0483a}
+  .menu a:hover,.label,.burger{color:#f0784f}
+  h1,h2,h3{color:#fff5e6;letter-spacing:.02em}
+  h2::after{content:"";display:block;width:70px;height:4px;margin:8px 0 20px;background:#b3261e;transform:skewX(-40deg)}
+  .card{background:#1d1211e6;border-radius:4px;border-left:4px solid #b3261e}
+  .card:hover{box-shadow:0 8px 30px #b3261e77}
+  .thumb{background:linear-gradient(135deg,#2a1210,#7d1f18);border-radius:4px}
+  .bar{background:#000}
+  .bar i{background:linear-gradient(90deg,#b3261e,#f0a24f);transition:transform 1.5s ease;transform-origin:left}
+  .js .bar i{transform:scaleX(0)}
+  .js .tampil .bar i{transform:scaleX(1)}
+  #beranda svg{animation:napas 5s ease-in-out infinite;border-radius:50%}
+  #beranda svg circle{fill:#b3261e;stroke:#f0d9a8}
+  #beranda svg text{fill:#fff5e6}
+  #beranda svg path{fill:#140b0a}
+  .js section:not(#beranda){opacity:0;transform:translateX(-50px);transition:.9s ease}
+  .js section.tampil:not(#beranda){opacity:1;transform:none}
+  .daun{position:fixed;top:-20px;z-index:1;width:14px;height:10px;background:#d63a2a;border-radius:100% 0;pointer-events:none;animation:gugur linear infinite}
+  @keyframes gugur{to{transform:translate(-30vw,110vh) rotate(720deg)}}
+  @keyframes napas{50%{filter:drop-shadow(0 0 35px #e0483a);transform:scale(1.03)}}
+  @media(max-width:700px){.menu{background:#0d0808}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.daun{display:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#beranda"><b class="inisial"></b><span class="nama"></span></a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <nav class="menu" id="menu">
+    <a href="#beranda">Beranda</a><a href="#tentang">Profil</a><a href="#latar">Latar Belakang</a><a href="#kontak">Kontak</a>
+  </nav>
+</header>
+
+<section id="beranda" class="grid">
+  <div>
+    <p class="label">Halo, selamat datang!</p>
+    <h1 class="nama"></h1>
+    <p>Ini halaman perkenalan dan perjalanan belajar saya.</p>
+    <a class="btn" href="#latar">Latar Belakang Saya</a>
+    <a class="btn kosong" href="#tentang">Siapa Saya</a>
+  </div>
+  <svg viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="85" fill="#142B45" stroke="#00E5FF" stroke-width="5"/>
+    <path d="M42 142q58 12 116 0l-3 10H45zM60 158h80v6H60zM68 148h9v35h-9zM123 148h9v35h-9z"/>
+    <text class="inisial" x="100" y="112" text-anchor="middle" font-size="54" font-weight="bold" fill="#00E5FF"></text>
+  </svg>
+</section>
+
+<section id="tentang">
+  <h2>Siapa Saya?</h2>
+  <div class="grid">
+    <div class="card"><h3>Cerita Singkat</h3><p>My name is Aulia, you can call me Oya kalau lapar makan mie kalau kangen just call me.Saya berasal dari Aceh, aku adalah seseorang yang masih terus belajar dan berkembang. Aku menyukai teknologi, kreativitas, dan memancing. Bagiku, hidup adalah perjalanan untuk mencari pengalaman, belajar dari pengalaman, belajar dari kesalahan, dan menjadi pribadi yang lebih baik. "Jika nasi sudah menjadi bubur, maka buatlah bubur yang enak, fokuslah pada solusi, bukan menyesali apa yang telah terjadi".</p></div>
+    <div class="card">
+      <h3>Kemampuan</h3>
+      HTML 5%<div class="bar"><i style="width:5%"></i></div>
+      CSS 5%<div class="bar"><i style="width:5%"></i></div>
+      JavaScript 5%<div class="bar"><i style="width:5%"></i></div>
+      C++ 5%<div class="bar"><i style="width:5%"></i></div>
+      Microsoft Word 50%<div class="bar"><i style="width:50%"></i></div>
+           
+    </div>
+  </div>
+</section>
+
+<section id="latar">
+  <h2>Latar Belakang</h2>
+  <div class="grid">
+    <div class="card"><div class="thumb">🏫</div><h3>Sekolah</h3><p>INAR</p></div>
+    <div class="card"><div class="thumb">🎓</div><h3>Pendidikan Sekarang</h3><p>ILMU KOMPUTER</p></div>
+    <div class="card"><div class="thumb">🎯</div><h3>Tujuan</h3><p>PROGRAMMER</p></div>
+  </div>
+</section>
+
+<section id="kontak">
+  <h2>Ayo Terhubung</h2>
+  <div class="card">
+    <p>Gmail: <a href="mailto:auliafaiza30@gmail.com">auliafaiza30@gmail.com</a></p>
+    <p>WhatsApp: <a href="https://wa.me/6285230000490">0852-3000-0490</a></p>
+       <p>Lokasi: Indonesia</p>
+    <a class="btn" href="mailto:auliafaiza30@gmail.com">Kirim Email</a>
+  </div>
+</section>
+
+<footer>© 2026 <b class="nama"></b></footer>
+<a class="wa" href="https://wa.me/6285230000490">WA</a>
+
+<script>
+  const NAMA = "M.Aulia Faiza"; // ganti dengan nama yang diinginkan
+  const inisial = NAMA.trim().split(/[\s.]+/).map(k => k[0]).join("").slice(0, 3).toUpperCase();
+  document.querySelectorAll(".nama").forEach(e => e.textContent = NAMA);
+  document.querySelectorAll(".inisial").forEach(e => e.textContent = inisial);
+  document.title = NAMA + " | Portfolio";
+
+  const menu = document.getElementById("menu");
+  document.getElementById("burger").onclick = () => menu.classList.toggle("buka");
+  menu.onclick = () => menu.classList.remove("buka");
+
+  if ("IntersectionObserver" in window) {
+    document.documentElement.classList.add("js");
+    const amati = new IntersectionObserver(daftar => daftar.forEach(d => {
+      if (d.isIntersecting) d.target.classList.add("tampil");
+    }), { threshold: 0.1 });
+    document.querySelectorAll("section").forEach(s => amati.observe(s));
+  }
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement("i");
+    d.className = "daun";
+    d.style.left = Math.random() * 130 + "%";
+    d.style.animationDuration = 7 + Math.random() * 8 + "s";
+    d.style.animationDelay = -Math.random() * 12 + "s";
+    document.body.appendChild(d);
+  }
+</script>
+</body>
+</html>
